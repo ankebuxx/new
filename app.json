@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "JARVIS Mobile",
+    "slug": "jarvis-mobile",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#02040A",
+    "scheme": "jarvismobile",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jarvismobile.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "JARVIS sesinizi çevrimdışı olarak metne çevirmek için mikrofonu kullanır.",
+        "NSCalendarsUsageDescription": "JARVIS, isteğiniz üzerine takvim etkinliği oluşturmak için takvime erişir.",
+        "NSRemindersUsageDescription": "JARVIS, isteğiniz üzerine hatırlatıcı oluşturmak için hatırlatıcılara erişir."
+      }
+    },
+    "android": {
+      "package": "com.jarvismobile.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-notifications",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "JARVIS, isteğiniz üzerine takvim etkinliği oluşturmak için takvime erişir.",
+          "remindersPermission": "JARVIS, isteğiniz üzerine hatırlatıcı oluşturmak için hatırlatıcılara erişir."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": { "minSdkVersion": 26, "usesCleartextTraffic": false },
+          "ios": { "deploymentTarget": "17.0" }
+        }
+      ],
+      "llama.rn"
+    ]
+  }
+}
